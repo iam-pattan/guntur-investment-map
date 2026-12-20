@@ -135,7 +135,7 @@
     var c = l.ask ? allIn(l, 150, l.ask[0]) : null;
     var total = c ? c.price + c.duty + 75000 : null;
     var ratio = mid(l) && l.guideRep ? (mid(l) / l.guideRep).toFixed(1) + " times" : "Not comparable";
-    t += "<tr><td>" + l.name + "</td><td><span class=\"tag " + l.tier.toLowerCase() + "\">Tier " + l.tier + "</span></td>" +
+    t += "<tr><td>" + l.name + "</td><td><span class=\"tag " + l.tier.toLowerCase() + "\">" + l.tier + "</span></td>" +
       "<td class=\"num\">" + rupee(l.ask ? l.ask[0] : null) + "</td><td class=\"num\">" + rupee(l.ask ? l.ask[1] : null) + "</td>" +
       "<td class=\"num\">" + (l.guide ? rupee(l.guide[0]) + (l.guide[0] !== l.guide[1] ? " to " + rupee(l.guide[1]) : "") : "Not found") + "</td>" +
       "<td class=\"num\">" + ratio + "</td>" +
