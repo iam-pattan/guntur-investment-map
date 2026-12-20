@@ -84,6 +84,19 @@ h3 { font-size: 20px; margin: var(--s5) 0 var(--s3); }
 .list button[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 600; }
 .list button .sw { width: 10px; height: 10px; border-radius: 50%; }
 
+/* Accordion for Sources section */
+.accordion { margin: var(--s4) 0; }
+.accordion-button {
+  width: 100%; text-align: left; border: 0; background: none; padding: var(--s3) var(--s4);
+  font-size: 15px; color: var(--ink-2); font-weight: 500; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.accordion-button:hover { color: var(--ink); }
+.accordion-button[aria-expanded="true"] { color: var(--ink); }
+.accordion-button[aria-expanded="false"] { color: var(--ink-3); }
+.accordion-content { padding: var(--s3) var(--s4); background: var(--bg-soft); margin-top: var(--s2); }
+.accordion-content .table-wrap { margin: 0; }
+
 /* Tables */
 .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--r); }
 table { border-collapse: collapse; width: 100%; font-size: 15.5px; }

@@ -242,4 +242,18 @@
     }, { threshold: 0.08 });
     io.observe(el);
   });
+
+  /* ---------- Accordion for Sources section ---------- */
+  (function () {
+    var btn = document.querySelector('.accordion-button');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !expanded);
+      var content = document.getElementById('sources-table');
+      if (content) {
+        content.style.display = expanded ? 'none' : 'block';
+      }
+    });
+  })();
 })();
