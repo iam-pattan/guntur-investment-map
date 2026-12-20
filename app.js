@@ -147,7 +147,7 @@
   /* ---------- Tiers ---------- */
   document.getElementById("tiers").innerHTML = Object.keys(TIERS).map(function (k) {
     var names = LOCALITIES.filter(function (l) { return l.tier === k; }).map(function (l) { return "<li>" + l.name + "</li>"; }).join("");
-    return '<div class="tier-card"><h3><span class="tag ' + k.toLowerCase() + '">Tier ' + k + "</span> " + TIERS[k].label + "</h3><p>" + TIERS[k].why + "</p><ul>" + names + "</ul></div>";
+    return '<div class="tier-card"><h3><span class="tag ' + k.toLowerCase() + '">' + k + "</span> " + TIERS[k].label + "</h3><p>" + TIERS[k].why + "</p><ul>" + names + "</ul></div>";
   }).join("");
 
   /* ---------- Infrastructure ---------- */
