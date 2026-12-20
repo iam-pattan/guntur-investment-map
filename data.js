@@ -230,4 +230,14 @@ const CHECKS = [
   ["APCRDA grievance line", "Phone 0866-2527154, published in APCRDA's November 2025 press note.", "tel:08662527154", "APCRDA"]
 ];
 
-const SOURCES = [];
+// Sources, with what has and has not been checked. The separate fraud and duplicate-listing screen did not complete.
+const SOURCES = [
+  ["Property portals (Magicbricks, 99acres, Housing.com, Squareyards, OLX, 1acre.in)", "Asking prices, listing counts and portal trend series", "Asking prices only", "Numbers are what sellers and agents advertise. 99acres and Housing.com blocked direct access, so some figures come from search snippets. No duplicate-listing check was run."],
+  ["Bank e-auction notices (via auction listing sites)", "Lender reserve prices used as a cross-check on listings", "Published minimum prices", "Set by lenders, not sellers, but still not sale prices. The lender's own notice should be read before bidding."],
+  ["Assetly guidance value explorer", "Government guidance values, FY 2025-26", "Third-party copy", "Reproduces registration department values. Not checked against the official IGRS site, and urban values were revised on 1 February 2026. One other site gives a different figure for Guntur city."],
+  ["verifyrera.in and 1acre.in", "RERA registration numbers for named projects", "Third-party copy", "The official AP RERA site did not load. Re-check every number on rera.ap.gov.in."],
+  ["APCRDA approved layout search", "Layout permission numbers", "None confirmed", "No layout permission number quoted by a developer could be confirmed. The search returned no results when queried."],
+  ["News reports (The Hindu, Deccan Chronicle, New Indian Express, Mint, ETV Bharat, others)", "Infrastructure status, demolitions of unauthorised layouts, flooding", "Reported facts", "Used for dated events only. Times of India articles were read from headlines only."],
+  ["ghar.tv market articles", "Developer asking rates for named layouts", "Marketing-flavoured", "Used only where a project or listing corroborates it. Its price and infrastructure summaries are not used as facts."],
+  ["Developer and agent sites and social posts", "Lead descriptions and phone numbers", "Seller's own claims", "A published number is not evidence that a seller or project is genuine."]
+];

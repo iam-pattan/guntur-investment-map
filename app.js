@@ -192,7 +192,7 @@
     return "<li><strong>" + c[0] + ".</strong> " + c[1] + " <a href=\"" + c[2] + "\">" + c[3] + "</a></li>";
   }).join("");
   document.getElementById("sources").innerHTML = SOURCES.length
-    ? "<div class=\"table-wrap\"><table><thead><tr><th>Source</th><th>Used for</th><th>Trust</th><th>Reason</th></tr></thead><tbody>" +
+    ? "<div class=\"table-wrap\"><table><thead><tr><th>Source</th><th>Used for</th><th>How far it is checked</th><th>Limits</th></tr></thead><tbody>" +
       SOURCES.map(function (s) { return "<tr><td>" + s[0] + "</td><td>" + s[1] + "</td><td>" + s[2] + "</td><td>" + s[3] + "</td></tr>"; }).join("") + "</tbody></table></div>"
-    : "<p class=\"note\">Source trust ratings are being verified.</p>";
+    : "<p class=\"note\">No source list is available.</p>";
 })();
