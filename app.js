@@ -143,7 +143,8 @@
 
   /* ---------- Leads and auctions ---------- */
   document.querySelector("#leads-table tbody").innerHTML = LEADS.map(function (r) {
-    return "<tr><td>" + r.project + "</td><td>" + r.place + "</td><td>" + r.size + "<br>" + r.price + "</td><td>" + r.approval + "<br><strong>" + r.status + "</strong></td><td>" + r.contact + "<br><a href=\"" + r.src + "\" target=\"_blank\" rel=\"noopener\">Listing</a></td><td>" + r.caution + "</td></tr>";
+    var phones = r.phone.length ? r.phone.map(function (p) { return '<a href="tel:+91' + p.replace(/\s/g, "") + '">' + p + "</a>"; }).join("<br>") : "Not published";
+    return "<tr><td>" + r.project + "</td><td>" + r.place + "</td><td>" + r.size + "<br>" + r.price + "</td><td>" + r.approval + "<br><strong>" + r.status + "</strong></td><td><strong>" + r.who + "</strong><br>" + phones + "<br><a href=\"" + r.src + "\" target=\"_blank\" rel=\"noopener\">" + r.srcName + "</a></td><td>" + r.caution + "</td></tr>";
   }).join("");
   document.querySelector("#auction-table tbody").innerHTML = AUCTIONS.map(function (r) {
     return "<tr><td>" + r.lender + "</td><td>" + r.place + "</td><td>" + r.size + "</td><td class=\"num\">" + r.reserve + "</td><td class=\"num\">" + rupee(r.rate) + "</td><td>" + r.date + "</td></tr>";
