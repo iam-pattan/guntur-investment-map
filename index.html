@@ -8,32 +8,34 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 <nav class="nav" aria-label="Sections">
-  <a class="brand" href="#top">Guntur plot map</a>
+  <a class="brand" href="#top"><i></i>Guntur plot map</a>
   <div class="links">
-    <a href="#map">Map</a><a href="#prices">Prices</a><a href="#answer">Where to buy</a><a href="#infra">Infrastructure</a><a href="#leads">Leads</a><a href="#calculator">Calculator</a><a href="#checks">Before you pay</a><a href="#sources">Sources</a>
+    <a href="#the-map">Map</a><a href="#prices">Prices</a><a href="#answer">Where to buy</a><a href="#infra">Infrastructure</a><a href="#leads">Leads</a><a href="#calculator">Calculator</a><a href="#checks">Before you pay</a><a href="#sources">Sources</a>
   </div>
 </nav>
 
 <header id="top" class="hero">
+  <div>
   <p class="label">Research date 20 December 2026 · Approved residential plots · 5 to 7 year hold</p>
   <h1>Where ₹40 lakh buys an approved plot in Guntur</h1>
-  <p class="lede">A map of asking prices, government guidance values and flood and approval risk for 29 localities around Guntur district. Built from property listings, bank auction notices, government lookup pages and news reports.</p>
+  <p class="lede">A colourful map of asking prices, government guidance values and risk for 29 localities around Guntur district, with current leads and who to call.</p>
+  <ul class="stats" id="stats" aria-label="Summary figures"></ul>
   <ul class="facts" aria-label="How to read the data">
     <li><strong>Asking prices only</strong>No registered sale prices were obtained.</li>
     <li><strong>Approvals unconfirmed</strong>No layout permission could be verified on the official register.</li>
     <li><strong>Duty on the higher value</strong>Stamp duty is charged on the price or guidance value, whichever is higher.</li>
   </ul>
+  </div>
 </header>
 
 <section id="the-map" class="section map-section">
   <div class="map-grid">
     <div class="map-full">
-      <p class="label">1 · The map</p>
+      <p class="label">1 · Pick a colouring, then click a place</p>
       <div class="controls" role="group" aria-label="Map colouring">
         <button data-mode="ask" aria-pressed="true">Asking price</button>
         <button data-mode="ratio" aria-pressed="false">Price against guidance</button>
@@ -42,10 +44,10 @@
       <div id="map" class="map" role="application" aria-label="Map of Guntur district plot prices. The locality list below the map gives the same information."></div>
       <div id="legend" class="legend" aria-live="polite"></div>
     </div>
-    <div id="detail" class="detail panel" aria-live="polite"></div>
+    <div id="detail" class="detail" aria-live="polite"></div>
     <div class="panel">
-      <h3>Every locality, by tier</h3>
-      <p class="note">Select a name to see its evidence on the left.</p>
+      <h3>Every locality</h3>
+      <p class="note">Select a name to see its evidence.</p>
       <div id="list" class="list" role="list"></div>
     </div>
   </div>
@@ -54,7 +56,7 @@
 <section id="prices" class="section reveal">
   <p class="label">2 · Prices</p>
   <h2>Price evidence by locality</h2>
-  <p class="section-head-p">All rates are rupees per square yard. The all-in column adds 7.5 per cent duty on the higher of price or guidance for a 150 square yard plot at the lower asking price.</p>
+  <p>All rates are rupees per square yard. The all-in column adds 7.5 per cent duty on the higher of price or guidance for a 150 square yard plot at the lower asking price.</p>
   <div class="table-wrap"><table id="price-table"><thead><tr>
     <th scope="col">Locality</th><th scope="col">Tier</th><th scope="col" class="num">Asking low</th><th scope="col" class="num">Asking high</th><th scope="col" class="num">Guidance value</th><th scope="col" class="num">Asking / guidance</th><th scope="col" class="num">All-in for 150 sq yd</th><th scope="col">Portal trend and listings</th>
   </tr></thead><tbody></tbody></table></div>
@@ -77,13 +79,20 @@
 
 <section id="leads" class="section reveal">
   <p class="label">5 · Leads</p>
-  <h2>Current leads and their contacts</h2>
-  <p>"RERA mirror" means the registration number was found on a third-party copy of the RERA register, not on the official site, which did not load. "Stated" means the seller's word only. Phone numbers are ones the developer, agent or seller published online; a number is not a sign that the seller or the project is genuine.</p>
-  <div class="table-wrap"><table id="leads-table"><thead><tr><th scope="col">Project</th><th scope="col">Place</th><th scope="col">Size and asking price</th><th scope="col">Approval</th><th scope="col">Contact</th><th scope="col">Caution</th></tr></thead><tbody></tbody></table></div>
+  <h2>Current leads, contacts and sources</h2>
+  <p>Each lead shows its contact numbers as tap-to-call and WhatsApp buttons, and a link to the page the details came from. "RERA mirror" means the registration number was found on a third-party copy of the register; "Stated" means the seller's word only. A published number is not proof that a seller or project is genuine.</p>
+  <div class="chips" role="group" aria-label="Filter leads">
+    <button data-f="all" aria-pressed="true">All leads</button>
+    <button data-f="RERA mirror" aria-pressed="false">RERA number found</button>
+    <button data-f="phone" aria-pressed="false">Has a phone number</button>
+    <button data-f="budget" aria-pressed="false">Fits ₹40 lakh</button>
+  </div>
+  <div class="table-wrap"><table id="leads-table"><thead><tr><th scope="col">Project</th><th scope="col">Place</th><th scope="col">Size and asking price</th><th scope="col">Approval</th><th scope="col">Contact</th><th scope="col">Source</th><th scope="col">Caution</th></tr></thead><tbody></tbody></table></div>
+  <p id="leads-count" class="note" aria-live="polite"></p>
 
   <h3>Bank auctions</h3>
   <p class="note">The reserve price is the lender's published minimum. It is a useful cross-check on listings because it is set by a bank rather than a seller.</p>
-  <div class="table-wrap"><table id="auction-table"><thead><tr><th scope="col">Lender</th><th scope="col">Place</th><th scope="col">Size</th><th scope="col" class="num">Reserve</th><th scope="col" class="num">Per sq yd</th><th scope="col">Auction date</th></tr></thead><tbody></tbody></table></div>
+  <div class="table-wrap"><table id="auction-table"><thead><tr><th scope="col">Lender</th><th scope="col">Place</th><th scope="col">Size</th><th scope="col" class="num">Reserve</th><th scope="col" class="num">Per sq yd</th><th scope="col">Auction date</th><th scope="col">Source</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section id="calculator" class="section reveal">
@@ -119,7 +128,7 @@
 
 <section id="sources" class="section reveal">
   <p class="label">8 · Sources</p>
-  <h2>Sources and gaps</h2>
+  <h2>Sources and how far each was checked</h2>
   <div id="sources"></div>
 </section>
 
